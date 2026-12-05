@@ -41,6 +41,12 @@ class Blog implements DatedEntityInterface
     #[ORM\ManyToOne]
     private ?ImageFile $imageFile = null;
 
+    /**
+     * @var list<string>|null
+     */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $tags = null;
+
     #[ORM\OneToMany(mappedBy: 'blog', targetEntity: Comment::class)]
     private Collection $comments;
 
@@ -143,33 +149,66 @@ class Blog implements DatedEntityInterface
         return $this;
     }
 
-        /**
-         * @return Collection<int, Comment2>
-         */
-        public function getComments(): Collection
-        {
-            return $this->comments;
-        }
+    /**
+     * Keywords describing the article, used for SEO meta tags.
+     *
+     * @return list<string>
+     */
+    public function getTags(): array
+    {
+        return $this->tags ?? [];
+    }
 
-        public function addComment(Comment $comment): self
-        {
-            if (!$this->comments->contains($comment)) {
-                $this->comments->add($comment);
-                $comment->setBlog($this);
-            }
-
-            return $this;
-        }
-
-            public function removeComment(Comment $comment): self
-            {
-                if ($this->comments->removeElement($comment)) {
-                    // set the owning side to null (unless already changed)
-                    if ($comment2->getBlog() === $this) {
-                        $comment2->setBlog(null);
-                    }
+    /**
+     * Surrounding and repeated whitespace is removed, entries containing commas
+     * are split, and empty or duplicate (case-insensitive) tags are dropped.
+     *
+     * @param array<string|null>|null $tags
+     */
+    public function setTags(?array $tags): self
+    {
+        $unique = [];
+        foreach ($tags ?? [] as $entry) {
+            foreach (explode(',', (string) $entry) as $tag) {
+                $tag = trim(preg_replace('/\s+/u', ' ', $tag) ?? '');
+                if ('' !== $tag) {
+                    $unique[mb_strtolower($tag)] ??= $tag;
                 }
-
-                return $this;
             }
+        }
+
+        $this->tags = [] === $unique ? null : array_values($unique);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Comment2>
+     */
+    public function getComments(): Collection
+    {
+        return $this->comments;
+    }
+
+    public function addComment(Comment $comment): self
+    {
+        if (!$this->comments->contains($comment)) {
+            $this->comments->add($comment);
+            $comment->setBlog($this);
+        }
+
+        return $this;
+    }
+
+    public function removeComment(Comment $comment): self
+    {
+        if ($this->comments->removeElement($comment)) {
+            // set the owning side to null (unless already changed)
+            if ($comment2->getBlog() === $this) {
+                $comment2->setBlog(null);
+            }
+        }
+
+        return $this;
+    }
 }

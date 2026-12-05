@@ -1,0 +1,7 @@
+{# SEO meta tags for a blog article. Include inside the page's <head>. Expects: blog #}
+{% if blog.tags is not empty %}
+    <meta name="keywords" content="{{ blog.tags|join(', ') }}">
+    {% for tag in blog.tags %}
+        <meta property="article:tag" content="{{ tag }}">
+    {% endfor %}
+{% endif %}

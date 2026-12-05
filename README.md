@@ -73,6 +73,55 @@ Settings by default are false, so the first time that is loaded on the site, the
 
 The wonderful thing about content and setting tags is the default setting.  You don't have to create them in the admin panel to create one.  Just program it in your Twig template and it will appear on your admin panel the first time it is rendered.  From there, you can change them however you want.  And if you need to use the same content in different places, you can do just that.
 
+## Blog Tags and SEO Meta Tags
+
+Each blog article has an optional list of tags, edited in the **Tags** field of the blog form in the admin panel. Tags are trimmed, split on commas, and de-duplicated without regard to case. In PHP and Twig they are available through `getTags()` / `blog.tags`.
+
+To put them in the HTML header, include the bundle's partial inside the `<head>` of your article page. For example, if your base layout has a `meta` block there:
+
+```Twig
+{# templates/base.html.twig #}
+<head>
+    {% block meta %}{% endblock %}
+</head>
+
+{# templates/blog/post.html.twig #}
+{% block meta %}
+    {{ include('@seleneCMS/blog/_meta_tags.html.twig', { blog: blog }) }}
+{% endblock %}
+```
+
+An article tagged `Symfony` and `CMS` produces:
+
+```html
+<meta name="keywords" content="Symfony, CMS">
+<meta property="article:tag" content="Symfony">
+<meta property="article:tag" content="CMS">
+```
+
+Nothing is output for an article without tags. To change the markup, override the template at `templates/bundles/seleneCMSBundle/blog/_meta_tags.html.twig`.
+
+Note that Google does not use the `keywords` meta tag for ranking, although other tools may read it. `article:tag` is the Open Graph property for article tags.
+
+### Database Migration
+
+Tags are stored in a new, nullable `tags` column on the `blog` table. Add it in **one** of these ways before using this version, then review the SQL before running it.
+
+Generate a migration in your application as usual:
+```bash
+php bin/console doctrine:migrations:diff
+php bin/console doctrine:migrations:migrate
+```
+
+Or use the migration shipped with the bundle by registering its path:
+```yaml
+# config/packages/doctrine_migrations.yaml (add to your existing paths)
+doctrine_migrations:
+    migrations_paths:
+        'Selene\CMSBundle\Migrations': '%kernel.project_dir%/vendor/selenesoftware/cms-bundle/migrations'
+```
+The bundled migration expects the `blog` table to exist already, and skips itself if the column is already there.
+
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
