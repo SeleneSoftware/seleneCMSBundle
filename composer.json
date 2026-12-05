@@ -25,7 +25,6 @@
         "presta/sitemap-bundle": "^4.0",
         "doctrine/doctrine-bundle": "^2.12",
         "doctrine/orm": "^3.2",
-        "doctrine/migrations": "^3.2",
         "symfony/polyfill-mbstring": "^1.0",
         "symfony/orm-pack": "^2.3",
         "symfonycasts/reset-password-bundle": "^1.22",
@@ -38,8 +37,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Selene\\CMSBundle\\": "src/",
-            "Selene\\CMSBundle\\Migrations\\": "migrations/"
+            "Selene\\CMSBundle\\": "src/"
         }
     },
     "autoload-dev": {

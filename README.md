@@ -105,22 +105,12 @@ Note that Google does not use the `keywords` meta tag for ranking, although othe
 
 ### Database Migration
 
-Tags are stored in a new, nullable `tags` column on the `blog` table. Add it in **one** of these ways before using this version, then review the SQL before running it.
+Tags are stored in a new, nullable `tags` column on the blog table. The bundle does not ship migrations; your application owns them. After updating the bundle, generate a migration, review its SQL, and run it:
 
-Generate a migration in your application as usual:
 ```bash
 php bin/console doctrine:migrations:diff
 php bin/console doctrine:migrations:migrate
 ```
-
-Or use the migration shipped with the bundle by registering its path:
-```yaml
-# config/packages/doctrine_migrations.yaml (add to your existing paths)
-doctrine_migrations:
-    migrations_paths:
-        'Selene\CMSBundle\Migrations': '%kernel.project_dir%/vendor/selenesoftware/cms-bundle/migrations'
-```
-The bundled migration expects the `blog` table to exist already, and skips itself if the column is already there.
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
