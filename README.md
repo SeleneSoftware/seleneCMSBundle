@@ -73,6 +73,32 @@ Settings by default are false, so the first time that is loaded on the site, the
 
 The wonderful thing about content and setting tags is the default setting.  You don't have to create them in the admin panel to create one.  Just program it in your Twig template and it will appear on your admin panel the first time it is rendered.  From there, you can change them however you want.  And if you need to use the same content in different places, you can do just that.
 
+## Plugins
+A plugin is a service that implements `Selene\CMSBundle\Interfaces\PluginInterface`. It can live in your application or in a separate bundle.
+
+```php
+namespace App\Plugin;
+
+use Selene\CMSBundle\Interfaces\PluginInterface;
+
+class GalleryPlugin implements PluginInterface
+{
+    public function getName(): string
+    {
+        return 'acme_gallery';
+    }
+
+    public function getLabel(): string
+    {
+        return 'Gallery';
+    }
+}
+```
+
+With `autoconfigure` enabled, the service is registered automatically. Otherwise, tag it with `selene_cms.plugin`.
+
+Inject `Selene\CMSBundle\Plugin\PluginRegistry` to look plugins up with `all()`, `has($name)` and `get($name)`. Plugin names must be unique.
+
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
