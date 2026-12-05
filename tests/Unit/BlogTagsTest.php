@@ -4,8 +4,9 @@ namespace Selene\CMSBundle\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Selene\CMSBundle\Entity\Blog;
+use Selene\CMSBundle\Twig\BlogMetaExtension;
 use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
+use Twig\Loader\ArrayLoader;
 
 class BlogTagsTest extends TestCase
 {
@@ -47,13 +48,14 @@ class BlogTagsTest extends TestCase
 
     public function testNothingIsRenderedWithoutTags(): void
     {
-        $this->assertSame('', trim($this->renderMetaTags(new Blog())));
+        $this->assertSame('', $this->renderMetaTags(new Blog()));
     }
 
     private function renderMetaTags(Blog $blog): string
     {
-        $twig = new Environment(new FilesystemLoader(\dirname(__DIR__, 2).'/templates'), ['strict_variables' => true]);
+        $twig = new Environment(new ArrayLoader(['head' => '{{ getBlogMetaTags(blog) }}']), ['strict_variables' => true]);
+        $twig->addExtension(new BlogMetaExtension());
 
-        return $twig->render('blog/_meta_tags.html.twig', ['blog' => $blog]);
+        return $twig->render('head', ['blog' => $blog]);
     }
 }

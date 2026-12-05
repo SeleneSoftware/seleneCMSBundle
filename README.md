@@ -77,7 +77,7 @@ The wonderful thing about content and setting tags is the default setting.  You 
 
 Each blog article has an optional list of tags, edited in the **Tags** field of the blog form in the admin panel. Tags are trimmed, split on commas, and de-duplicated without regard to case. In PHP and Twig they are available through `getTags()` / `blog.tags`.
 
-To put them in the HTML header, include the bundle's partial inside the `<head>` of your article page. For example, if your base layout has a `meta` block there:
+To put them in the HTML header, call the `getBlogMetaTags()` Twig function inside the `<head>` of your article page. For example, if your base layout has a `meta` block there:
 
 ```Twig
 {# templates/base.html.twig #}
@@ -87,7 +87,7 @@ To put them in the HTML header, include the bundle's partial inside the `<head>`
 
 {# templates/blog/post.html.twig #}
 {% block meta %}
-    {{ include('@seleneCMS/blog/_meta_tags.html.twig', { blog: blog }) }}
+    {{ getBlogMetaTags(blog) }}
 {% endblock %}
 ```
 
@@ -99,7 +99,7 @@ An article tagged `Symfony` and `CMS` produces:
 <meta property="article:tag" content="CMS">
 ```
 
-Nothing is output for an article without tags. To change the markup, override the template at `templates/bundles/seleneCMSBundle/blog/_meta_tags.html.twig`.
+Tag values are HTML-escaped, and nothing is output for an article without tags.
 
 Note that Google does not use the `keywords` meta tag for ranking, although other tools may read it. `article:tag` is the Open Graph property for article tags.
 
