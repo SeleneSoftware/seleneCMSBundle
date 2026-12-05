@@ -37,7 +37,7 @@ All development must preserve the project's identity as a reusable Symfony Bundl
 The bundle currently declares the following requirements in `composer.json`:
 
 - PHP: `^8.1|^8.2`
-- Twig: `^2.12|^3.0`
+- Twig: `^3.27`
 - Symfony components: `^6.4|^7.0|^7.1`
 - Doctrine ORM: `^3.2`
 - EasyAdmin: `^4.4`
