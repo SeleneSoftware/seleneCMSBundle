@@ -52,7 +52,7 @@ class UserDeleteCommand extends Command
         }
 
         $this->entityManager->remove($user);
-        $this->entityManager->flush($user);
+        $this->entityManager->flush();
 
         $io->success(sprintf('User %s has admin privileges.', $user->getEmail()));
 

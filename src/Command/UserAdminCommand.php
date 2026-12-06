@@ -55,7 +55,7 @@ class UserAdminCommand extends Command
         $user->addRole('ROLE_ADMIN');
 
         $this->entityManager->persist($user);
-        $this->entityManager->flush($user);
+        $this->entityManager->flush();
 
         $io->success(sprintf('User %s has admin privileges.', $user->getEmail()));
 

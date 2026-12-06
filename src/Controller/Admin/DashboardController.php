@@ -17,7 +17,7 @@ use Selene\CMSBundle\Entity\ImageFile;
 use Selene\CMSBundle\Entity\Settings;
 use Selene\CMSBundle\Entity\User;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Logout\LogoutUrlGenerator;
 
