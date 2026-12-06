@@ -1,6 +1,17 @@
 # SeleneCMS Bundle
 This is a bundle for the [Symfony](https://www.symfony.com) Web Framework.  As such, installing requires a few needed steps.  First, have an updated version of the [Composer Package Manager](https://www.getcomposer.org/installation) installed on your system.
 
+## Requirements
+- **PHP**: 8.1 or later.  The Symfony versions below set the real floor: Symfony 7.4 requires PHP 8.2 or later, and Symfony 8.0 - 8.2 require PHP 8.4 or later.
+- **Symfony**: 7.4, 8.0, 8.1 and 8.2.
+- **Twig**: 3.27 or later.
+- **Doctrine**: ORM 3.2 or later, with DoctrineBundle 2.12 or later (DoctrineBundle 3.1 or later is required on Symfony 8).
+- **EasyAdmin**: 4.9 or later.
+
+The authoritative list is the `require` section of `composer.json`.
+
+**Known limitation:** `eckinox/tinymce-bundle`, which provides the rich text editor, only declares support for Symfony up to 7.x.  Until it adds Symfony 8 support, Composer cannot install this bundle on a Symfony 8 application.
+
 ## Installation
 This bundle enables CMS functionality on a Symfony site.  This requires a few instalation steps, hopefully the Symfony Flex took care of them, but here are the steps.
 
