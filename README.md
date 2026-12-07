@@ -6,11 +6,9 @@ This is a bundle for the [Symfony](https://www.symfony.com) Web Framework.  As s
 - **Symfony**: 7.4, 8.0, 8.1 and 8.2.
 - **Twig**: 3.27 or later.
 - **Doctrine**: ORM 3.2 or later, with DoctrineBundle 2.12 or later (DoctrineBundle 3.1 or later is required on Symfony 8).
-- **EasyAdmin**: 4.9 or later.
+- **EasyAdmin**: 4.9 or later, within 4.x.
 
 The authoritative list is the `require` section of `composer.json`.
-
-**Known limitation:** `eckinox/tinymce-bundle`, which provides the rich text editor, only declares support for Symfony up to 7.x.  Until it adds Symfony 8 support, Composer cannot install this bundle on a Symfony 8 application.
 
 ## Installation
 This bundle enables CMS functionality on a Symfony site.  This requires a few instalation steps, hopefully the Symfony Flex took care of them, but here are the steps.

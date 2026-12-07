@@ -84,9 +84,6 @@ The following dependencies are declared by Selene CMS:
 - `symfony/ux-twig-component`
 - `symfony/ux-toggle-password`
 
-**Rich Text Editing**
-- `eckinox/tinymce-bundle`
-
 These dependencies are declared in the bundle's Composer requirements.
 
 Composer automatically resolves and installs required dependencies when installing the bundle.
@@ -550,7 +547,6 @@ Verify registration of:
 - Presta Sitemap Bundle.
 - Symfony UX bundles.
 - Reset Password Bundle.
-- TinyMCE Bundle.
 
 Symfony Flex should handle registration where supported.
 
@@ -630,8 +626,6 @@ Inspect whether the application uses:
 Do not introduce a second frontend build system unnecessarily.
 
 Ensure required JavaScript controllers, stylesheets, and frontend dependencies are available.
-
-Verify TinyMCE integration and asset loading.
 
 ## 4.9 Environment Configuration
 
