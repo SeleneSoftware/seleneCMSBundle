@@ -16,3 +16,7 @@ services:
         resource: '../src/Repository/*'
         # tags: ['doctrine.repository_service']
         public: true
+
+    Selene\CMSBundle\Plugin\PluginRegistry:
+        arguments:
+            - !tagged_iterator selene_cms.plugin
