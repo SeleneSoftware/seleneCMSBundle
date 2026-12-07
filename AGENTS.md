@@ -36,11 +36,12 @@ All development must preserve the project's identity as a reusable Symfony Bundl
 
 The bundle currently declares the following requirements in `composer.json`:
 
-- PHP: `^8.1|^8.2`
+- PHP: `>=8.1`
 - Twig: `^3.27`
-- Symfony components: `^6.4|^7.0|^7.1`
+- Symfony components: `^7.4|^8.0|^8.1|^8.2`
 - Doctrine ORM: `^3.2`
-- EasyAdmin: `^4.4`
+- Doctrine Bundle: `^2.12|^3.1`
+- EasyAdmin: `^4.9`
 
 The Composer manifest is the authoritative source for dependency constraints.
 
@@ -133,6 +134,7 @@ The host Symfony application is responsible for providing:
 - Symfony Kernel and application lifecycle.
 - Application configuration.
 - Database connection configuration.
+- Database migrations.
 - Environment variables.
 - User authentication infrastructure.
 - Application-specific security policies.
@@ -586,11 +588,10 @@ Inspect the bundle for:
 - Custom Doctrine types.
 - Lifecycle callbacks.
 - Entity listeners.
-- Migration files.
 
 Ensure Doctrine recognizes the bundle's mappings.
 
-If the bundle provides migrations, ensure they are available to the host application.
+The bundle does not provide migrations. Generate them in the host application from the bundle's mappings.
 
 Do not automatically execute destructive database operations.
 
@@ -1253,21 +1254,29 @@ Agents must:
 - Avoid unnecessary schema changes.
 - Consider existing installations when changing entities.
 
-## 10.2 Migration Requirements
+## 10.2 Migration Ownership
 
-Every database schema change MUST have an appropriate Doctrine migration.
+**Database migrations are handled by the host Symfony application. They are NOT part of the bundle.**
 
-Agents must:
+The bundle owns its entities and Doctrine mappings. The host application generates, reviews, versions, and runs the migrations for them.
 
-- Generate or create migrations for schema changes.
-- Inspect generated SQL.
-- Ensure migrations are compatible with supported database platforms where applicable.
-- Include appropriate tests.
-- Document migration requirements.
+Agents MUST NOT:
 
-Never modify an already released migration.
+- Add migration files to the bundle repository.
+- Add a migrations namespace or directory to the bundle.
+- Configure or register migration paths on behalf of the host application.
 
-If a migration must be corrected after release, create a new migration.
+When a change affects the database schema, agents MUST:
+
+- Express the change in the entity mappings.
+- Consider existing installations, for example by making new columns nullable or giving them defaults.
+- Document the schema change in the README and the pull request.
+- Tell host application developers to generate, review, and run a migration, for example:
+
+```bash
+php bin/console doctrine:migrations:diff
+php bin/console doctrine:migrations:migrate
+```
 
 ## 10.3 Destructive Operations
 
@@ -1536,7 +1545,7 @@ The primary README must describe:
 - Bundle registration.
 - Configuration.
 - Database setup.
-- Doctrine migrations.
+- Database migration steps for the host application.
 - Routing.
 - Security integration.
 - Twig templates and overrides.
@@ -1786,7 +1795,7 @@ When installation into a host Symfony application is complete, provide a report 
 5. Configuration files created or modified.
 6. Routes registered.
 7. Twig templates created.
-8. Doctrine mappings and migrations detected.
+8. Doctrine mappings detected and migrations generated in the host application.
 9. Security configuration changes.
 10. Frontend dependencies configured.
 11. Validation commands executed.
@@ -1829,7 +1838,7 @@ Every agent working on Selene CMS MUST follow these rules.
 8. Security work follows the same issue, branch, and pull request workflow.
 9. PHP-CS-Fixer MUST run successfully before any pull request involving PHP code.
 10. Relevant automated tests MUST be executed before pull request submission.
-11. Database schema changes require appropriate Doctrine migrations.
+11. Migrations belong to the host application, never the bundle. Document every database schema change.
 12. Public APIs and backward compatibility must be protected.
 13. New functionality must be documented.
 14. Dependencies must be justified and compatible.

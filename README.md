@@ -1,6 +1,17 @@
 # SeleneCMS Bundle
 This is a bundle for the [Symfony](https://www.symfony.com) Web Framework.  As such, installing requires a few needed steps.  First, have an updated version of the [Composer Package Manager](https://www.getcomposer.org/installation) installed on your system.
 
+## Requirements
+- **PHP**: 8.1 or later.  The Symfony versions below set the real floor: Symfony 7.4 requires PHP 8.2 or later, and Symfony 8.0 - 8.2 require PHP 8.4 or later.
+- **Symfony**: 7.4, 8.0, 8.1 and 8.2.
+- **Twig**: 3.27 or later.
+- **Doctrine**: ORM 3.2 or later, with DoctrineBundle 2.12 or later (DoctrineBundle 3.1 or later is required on Symfony 8).
+- **EasyAdmin**: 4.9 or later.
+
+The authoritative list is the `require` section of `composer.json`.
+
+**Known limitation:** `eckinox/tinymce-bundle`, which provides the rich text editor, only declares support for Symfony up to 7.x.  Until it adds Symfony 8 support, Composer cannot install this bundle on a Symfony 8 application.
+
 ## Installation
 This bundle enables CMS functionality on a Symfony site.  This requires a few instalation steps, hopefully the Symfony Flex took care of them, but here are the steps.
 
@@ -98,6 +109,45 @@ class GalleryPlugin implements PluginInterface
 With `autoconfigure` enabled, the service is registered automatically. Otherwise, tag it with `selene_cms.plugin`.
 
 Inject `Selene\CMSBundle\Plugin\PluginRegistry` to look plugins up with `all()`, `has($name)` and `get($name)`. Plugin names must be unique.
+
+## Blog Tags and SEO Meta Tags
+
+Each blog article has an optional list of tags, edited in the **Tags** field of the blog form in the admin panel. Tags are trimmed, split on commas, and de-duplicated without regard to case. In PHP and Twig they are available through `getTags()` / `blog.tags`.
+
+To put them in the HTML header, call the `getBlogMetaTags()` Twig function inside the `<head>` of your article page. For example, if your base layout has a `meta` block there:
+
+```Twig
+{# templates/base.html.twig #}
+<head>
+    {% block meta %}{% endblock %}
+</head>
+
+{# templates/blog/post.html.twig #}
+{% block meta %}
+    {{ getBlogMetaTags(blog) }}
+{% endblock %}
+```
+
+An article tagged `Symfony` and `CMS` produces:
+
+```html
+<meta name="keywords" content="Symfony, CMS">
+<meta property="article:tag" content="Symfony">
+<meta property="article:tag" content="CMS">
+```
+
+Tag values are HTML-escaped, and nothing is output for an article without tags.
+
+Note that Google does not use the `keywords` meta tag for ranking, although other tools may read it. `article:tag` is the Open Graph property for article tags.
+
+### Database Migration
+
+Tags are stored in a new, nullable `tags` column on the blog table. The bundle does not ship migrations; your application owns them. After updating the bundle, generate a migration, review its SQL, and run it:
+
+```bash
+php bin/console doctrine:migrations:diff
+php bin/console doctrine:migrations:migrate
+```
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.

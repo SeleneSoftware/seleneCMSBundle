@@ -35,6 +35,8 @@ class BlogCrudController extends AbstractCrudController
             ],
 
         ]);
+        yield Field\ArrayField::new('tags')
+            ->setHelp('Keywords for search engines and social sharing, used in the page meta tags.');
         yield Field\DateTimeField::new('date_published');
         yield Field\DateTimeField::new('date_updated')
             ->setDisabled();

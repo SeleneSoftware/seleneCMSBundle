@@ -117,7 +117,7 @@ php bin/console doctrine:mapping:info
 ## Compatibility
 - Stay within the PHP, Symfony, and library versions declared in [`composer.json`](composer.json).
 - Don't break public interfaces (classes, services, routes, configuration keys, entities, Twig names, console commands) unless the issue calls for a breaking change.
-- Every database schema change needs a Doctrine migration. Never edit a migration that has been released.
+- Don't add database migrations to the bundle; the host application generates and runs them. Document any schema change in the README and your pull request.
 - Justify any new dependency, declare it in `composer.json`, and run `composer audit`.
 - Don't change the package version or create tags and releases. The maintainer handles those, following [semantic versioning](https://semver.org/).
 
