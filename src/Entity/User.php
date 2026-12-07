@@ -116,12 +116,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
-     * @see UserInterface
+     * No temporary, sensitive data is stored on the user, so there is nothing to erase.
+     *
+     * Deprecated since Symfony 7.3 and removed from UserInterface in Symfony 8.0.
+     * It is kept (and flagged with #[\Deprecated]) only because UserInterface still
+     * requires it in Symfony 7.4.
+     *
+     * @deprecated
      */
+    #[\Deprecated]
     public function eraseCredentials(): void
     {
-        // If you store any temporary, sensitive data on the user, clear it here
-        // $this->plainPassword = null;
     }
 
     public function isVerified(): bool

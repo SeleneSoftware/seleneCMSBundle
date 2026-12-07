@@ -36,11 +36,12 @@ All development must preserve the project's identity as a reusable Symfony Bundl
 
 The bundle currently declares the following requirements in `composer.json`:
 
-- PHP: `^8.1|^8.2`
+- PHP: `>=8.1`
 - Twig: `^3.27`
-- Symfony components: `^6.4|^7.0|^7.1`
+- Symfony components: `^7.4|^8.0|^8.1|^8.2`
 - Doctrine ORM: `^3.2`
-- EasyAdmin: `^4.4`
+- Doctrine Bundle: `^2.12|^3.1`
+- EasyAdmin: `^4.9`
 
 The Composer manifest is the authoritative source for dependency constraints.
 
