@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+    <h1>Log in</h1>
+
+    {% if error %}
+        <div role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ path('selene_cms_login') }}">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" value="{{ last_username }}" autocomplete="email" required autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" autocomplete="current-password" required>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button type="submit">Log in</button>
+    </form>
+
+    <p><a href="{{ path('selene_cms_register') }}">Create an account</a></p>
+{% endblock %}

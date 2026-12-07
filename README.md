@@ -38,30 +38,43 @@ class AppKernel extends Kernel
 
 }
 ```
-Then you will need several controllers that extend the controllers in the bundle:
-```php
-BlogController extends Selene\CMSBundle\Controller\BlogController
-SecurityController extends Selene\CMSBundle\Controller\SecurityController
-RegistrationController extends Selene\CMSBundle\Controller\RegistrationController
-AdminDashboardController extends Selene\CMSBundle\Controller\Admin\DashboardController
-```
+### Generate the boilerplate
 
+Once the bundle is registered, run this in your application to create the controllers, templates and configuration it needs:
 
-You will need to create a few templates for your new site.
 ```bash
-templates/blog/index.html.twig
-templates/security/login.html.twig
-templates/registration/register.html.twig
-templates/confirmation_email.html.twig
+php bin/console selene:generate:boilerplate
 ```
 
-Once the bundle is installed, run whatever you need for your database.
+| Created | Files |
+|---|---|
+| Controllers | `src/Controller/`: `BlogController`, `SecurityController`, `RegistrationController`, `ProfileController`, `Admin/DashboardController` |
+| Templates | `templates/`: `base.html.twig`, `blog/index.html.twig`, `blog/post.html.twig`, `security/login.html.twig`, `registration/register.html.twig`, `confirmation_email.html.twig`, `profile/index.html.twig`, `admin/dashboard.html.twig` |
+| Configuration | `config/packages/selene_cms.yaml` (Doctrine mapping) and, only if you have no security configuration, `config/packages/security.yaml` |
+
+Existing files are never overwritten, so it is safe to run again. If you already have a security configuration, the command prints the settings for you to merge into it. **Keep the `^/admin` access control rule**: the attribute on the generated dashboard does not protect the other admin pages.
+
+Options:
+
+- `--dry-run` lists what would be created without writing anything.
+- `--namespace=Acme` sets your application's root namespace (default `App`).
+
+The generated controllers get their routes through your application's normal attribute route loading. Password reset pages are not generated yet.
+
+Once that is done, set up your database. The bundle does not ship migrations, so generate them in your application:
+
+```bash
+php bin/console doctrine:migrations:diff
+php bin/console doctrine:migrations:migrate
+```
 
 This will install the following routes in your application:
 /blog
-/blog/{entry}
+/blog/{slug}
 /register
 /login
+/logout
+/profile
 /admin
 
 ## Usage

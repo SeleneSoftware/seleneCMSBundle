@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <h1>Register</h1>
+
+    {{ form_start(registrationForm) }}
+        {{ form_errors(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.name) }}
+        {{ form_row(registrationForm.plainPassword, {label: 'Password'}) }}
+        {{ form_row(registrationForm.agreeTerms) }}
+        <button type="submit">Register</button>
+    {{ form_end(registrationForm) }}
+
+    <p><a href="{{ path('selene_cms_login') }}">Already have an account? Log in</a></p>
+{% endblock %}
