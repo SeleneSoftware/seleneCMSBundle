@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ blog.title }}{% endblock %}
+
+{# These tags only appear if base.html.twig has a "meta" block inside <head>. #}
+{% block meta %}
+    {{ getBlogMetaTags(blog) }}
+{% endblock %}
+
+{% block body %}
+    <article>
+        <h1>{{ blog.title }}</h1>
+        {% if blog.datePublished %}
+            <time datetime="{{ blog.datePublished|date('c') }}">{{ blog.datePublished|date('F j, Y') }}</time>
+        {% endif %}
+        {% if blog.imageFile %}
+            <img src="{{ getBlogImage(blog) }}" alt="{{ blog.title }}">
+        {% endif %}
+        {# Rich text from the admin editor, printed unescaped. Sanitize it if you do not trust every editor. #}
+        <div>{{ blog.content|raw }}</div>
+    </article>
+
+    <section>
+        <h2>Comments</h2>
+        {% for comment in blog.comments|filter(comment => comment.public) %}
+            <h3>{{ comment.title }}</h3>
+            <p>{{ comment.content }}</p>
+        {% else %}
+            <p>No comments yet.</p>
+        {% endfor %}
+
+        {% if app.user %}
+            {{ form(commentForm) }}
+        {% else %}
+            <p><a href="{{ path('selene_cms_login') }}">Log in</a> to comment.</p>
+        {% endif %}
+    </section>
+
+    <aside>
+        <h2>Recent posts</h2>
+        <ul>
+            {% for recent in blogs %}
+                <li><a href="{{ path('selene_cms_blog_post', {slug: recent.slug}) }}">{{ recent.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </aside>
+{% endblock %}

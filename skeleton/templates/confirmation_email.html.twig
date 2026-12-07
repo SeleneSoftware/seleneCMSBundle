@@ -1,0 +1,11 @@
+<h1>Welcome!</h1>
+
+<p>Please confirm your email address to finish setting up your account.</p>
+
+<p><a href="{{ signedUrl }}">Confirm my email address</a></p>
+
+<p>This link expires in {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.</p>
+
+<p>If the link does not work, copy this address into your browser:<br>{{ signedUrl }}</p>
+
+<p>If you did not register, you can ignore this email.</p>

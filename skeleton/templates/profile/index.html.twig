@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block body %}
+    <h1>Profile</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.email) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.plainPassword, {label: 'New password (leave blank to keep the current one)', required: false}) }}
+        <button type="submit">Save</button>
+    {{ form_end(form) }}
+{% endblock %}

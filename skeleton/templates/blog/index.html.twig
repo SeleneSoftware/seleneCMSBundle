@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Blog{% endblock %}
+
+{% block body %}
+    <h1>Blog</h1>
+
+    {% for blog in blogs %}
+        <article>
+            <h2><a href="{{ path('selene_cms_blog_post', {slug: blog.slug}) }}">{{ blog.title }}</a></h2>
+            {% if blog.datePublished %}
+                <time datetime="{{ blog.datePublished|date('c') }}">{{ blog.datePublished|date('F j, Y') }}</time>
+            {% endif %}
+            {% if blog.imageFile %}
+                <img src="{{ getBlogImage(blog) }}" alt="{{ blog.title }}">
+            {% endif %}
+            <p>{{ blog.preview }}</p>
+        </article>
+    {% else %}
+        <p>There are no posts yet.</p>
+    {% endfor %}
+{% endblock %}
