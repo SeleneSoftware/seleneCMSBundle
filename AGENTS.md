@@ -85,7 +85,7 @@ The following dependencies are declared by Selene CMS:
 - `symfony/ux-toggle-password`
 
 **Rich Text Editing**
-- `eckinox/tinymce-bundle`
+- `emileperron/tinymce-bundle`
 
 These dependencies are declared in the bundle's Composer requirements.
 
