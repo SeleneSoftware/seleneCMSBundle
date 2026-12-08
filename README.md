@@ -10,6 +10,10 @@ This is a bundle for the [Symfony](https://www.symfony.com) Web Framework.  As s
 
 The authoritative list is the `require` section of `composer.json`.
 
+The rich text editor comes from `emileperron/tinymce-bundle`, which ships TinyMCE 7. TinyMCE 7 is licensed GPL-2.0-or-later, or commercially from Tiny; the bundle selects the GPL option unless you provide a license key.
+
+If your application used `eckinox/tinymce-bundle`, change `Eckinox\TinymceBundle` to `EmilePerron\TinymceBundle` in your `use` statements and `config/bundles.php`. The `tinymce` configuration and Twig functions keep the same names.
+
 ## Installation
 This bundle enables CMS functionality on a Symfony site.  This requires a few instalation steps, hopefully the Symfony Flex took care of them, but here are the steps.
 

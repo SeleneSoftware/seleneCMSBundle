@@ -31,6 +31,7 @@
         "symfony/ux-turbo": "^2.18|^3.0",
         "symfony/ux-twig-component": "^2.18",
         "symfony/ux-toggle-password": "^2.18",
+        "emileperron/tinymce-bundle": "^3.4",
         "symfony/expression-language": "^7.4|^8.0|^8.1|^8.2",
         "symfony/mailer": "^7.4|^8.0|^8.1|^8.2"
     },
